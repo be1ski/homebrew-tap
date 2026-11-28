@@ -1,6 +1,6 @@
 cask "vibits" do
-  version "1.6.0"
-  sha256 "aa18256d76ab76ac095c3bf349350c74bd014fe58e16e00258d1021f4c1b0e3d"
+  version "1.7.0"
+  sha256 "f708aabcbad49cf06dc50005f544116b0beaf641dd57d6875e3f277e8adf4bbe"
 
   url "https://github.com/be1ski/vibits/releases/download/v#{version}/Vibits-#{version}.dmg"
   name "Vibits"

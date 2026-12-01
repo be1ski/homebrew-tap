@@ -1,18 +1,19 @@
 cask "vibits" do
-  version "1.8.0"
-  sha256 "d38f18cbe17b7ec9be0ac0b74440680190b2a58cbe52a96ff5e883d51206f730"
+  version "1.8.1"
+  sha256 "76ddb9cc680d7a5f06c7dca3373fb3bca4db65dd8261773d5c57001e4a41b796"
 
   url "https://github.com/be1ski/vibits/releases/download/v#{version}/Vibits-#{version}.dmg"
   name "Vibits"
   desc "Habit tracker powered by Memos"
   homepage "https://be1ski.github.io/vibits/"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Vibits.app"
 
-  postflight do
-    system "xattr", "-cr", "#{appdir}/Vibits.app"
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Vibits.app"],
+                          writable_paths: ["Vibits.app"], writable_base: :appdir
   end
 
   zap trash: [
